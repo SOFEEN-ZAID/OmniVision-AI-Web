@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniVision AI Web</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>OmniVision AI</h1>
+        <p>Intelligent Multimodal Vision Platform</p>
+        <span class="badge">WEB EDITION</span>
+    </header>
+
+    <main>
+        <div class="controls">
+            <button onclick="startCamera()">Start Camera</button>
+            <button onclick="stopCamera()">Stop Camera</button>
+            <button onclick="startDetection()">Object Detection</button>
+            <button onclick="startHands()">Hand Tracking</button>
+            <button onclick="readText()">OCR Scanner</button>
+            <button onclick="startVoice()">Voice Assistant</button>
+            <button onclick="speakResults()">Speak Results</button>
+        </div>
+
+        <div class="dashboard">
+            <section class="panel">
+                <h2>Live AI Vision</h2>
+                <div class="camera">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+                <p id="status">Ready to start</p>
+            </section>
+
+            <section class="panel">
+                <h2>AI Analysis</h2>
+                <pre id="results">Results will appear here.</pre>
+                <h2>Activity History</h2>
+                <div id="history"></div>
+                <button onclick="clearHistory()">Clear History</button>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        OmniVision AI Web | Browser-Based Artificial Intelligence
+        <p>Camera processing runs on your device. Voice recognition may use your browser provider's service.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
