@@ -28,6 +28,7 @@ function status(message) {
 
 function show(message) {
     results.textContent = message;
+    autoSpeak(message);
 }
 
 function saveHistory(message) {
@@ -467,3 +468,43 @@ function startVoice() {
 window.addEventListener("pagehide", stopCamera);
 
 renderHistory();
+
+let autoSpeakEnabled = false;
+let lastSpokenText = "";
+let lastSpokenTime = 0;
+
+function toggleAutoSpeak() {
+    autoSpeakEnabled = !autoSpeakEnabled;
+
+    const btn = document.getElementById("autoSpeakBtn");
+
+    if (autoSpeakEnabled) {
+        btn.textContent = "Disable Auto Speaking";
+        btn.style.background = "#16a34a";
+        lastSpokenText = "";
+        lastSpokenTime = Date.now();
+
+        speak("Automatic speaking enabled");
+    } else {
+        btn.textContent = "Enable Auto Speaking";
+        btn.style.background = "#2563eb";
+        window.speechSynthesis.cancel();
+    }
+}
+
+function autoSpeak(message) {
+    if (!autoSpeakEnabled) return;
+    if (!message || !message.trim()) return;
+    if (!("speechSynthesis" in window)) return;
+
+    const now = Date.now();
+
+    if (message === lastSpokenText) return;
+    if (now - lastSpokenTime < 5000) return;
+    if (window.speechSynthesis.speaking) return;
+
+    lastSpokenText = message;
+    lastSpokenTime = now;
+
+    speak(message);
+}
