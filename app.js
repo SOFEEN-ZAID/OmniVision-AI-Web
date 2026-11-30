@@ -115,7 +115,9 @@ function stopCamera() {
         recognition = null;
     }
 
-    window.speechSynthesis ? .cancel();
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+    }
     status("Camera stopped");
 }
 
